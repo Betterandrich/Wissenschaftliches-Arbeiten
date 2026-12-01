@@ -11,6 +11,12 @@
 \usepackage{booktabs}
 \usepackage{tabularx}
 \usepackage{multirow}
+
+% Abbildungen: PNG (300 dpi) als robuste Standardvariante fuer den Overleaf-Viewer.
+% Fuer Vektorgrafiken die naechste Zeile auf \vektorgrafikentrue setzen.
+\newif\ifvektorgrafiken
+\vektorgrafikenfalse
+\newcommand{\abbildung}[2]{\ifvektorgrafiken\includegraphics[#1]{Grafiken/#2_final.pdf}\else\includegraphics[#1]{Grafiken/#2_final.png}\fi}
 \usepackage[ngerman,capitalize,nameinlink]{cleveref}
 
 \addto\captionsngerman{%
@@ -59,7 +65,7 @@ Oft sind weder das ursprüngliche Entwicklungsteam noch eine belastbare Dokument
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\columnwidth]{Grafiken/abb1_1_problem_korr.pdf}
+  \abbildung{width=\columnwidth}{abb1_1}
   \caption{Manuelle Erschließung einer Fachfrage in einem gewachsenen SAP-System am Beispiel der beantragbaren Abwesenheitsarten für Auszubildende (eigene Darstellung).}
   \label{fig:problem}
 \end{figure}
@@ -242,7 +248,7 @@ Der Entwurf folgt vier Entwurfsprinzipien. Sie werden in den Verarbeitungsschrit
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.92\textwidth]{Grafiken/abb3_1_loesung_korr.pdf}
+  \abbildung{width=0.92\textwidth}{abb3_1}
   \caption{Geplante Konzeption des Analyseframeworks mit vier Verarbeitungsschritten, Komponenten (K), Datenbeständen (D) und externen Systemen (E) (eigene Darstellung).}
   \label{fig:loesung}
 \end{figure*}
