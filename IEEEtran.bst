@@ -810,7 +810,7 @@ FUNCTION {bibinfo.warn}
 % Typical applications include patent and page numbers.
 
 % number of consecutive digits required to trigger the group separation.
-FUNCTION {large.number.trigger}{ #5 }
+FUNCTION {large.number.trigger}{ #6 }
 
 % For numbers longer than the trigger, this is the blocksize of the groups.
 % The blocksize must be less than the trigger threshold, and 2 * blocksize

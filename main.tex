@@ -59,7 +59,7 @@ Oft sind weder das ursprüngliche Entwicklungsteam noch eine belastbare Dokument
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\columnwidth]{Grafiken/abb1_1_problem.pdf}
+  \includegraphics[width=\columnwidth]{Grafiken/abb1_1_problem_korr.pdf}
   \caption{Manuelle Erschließung einer Fachfrage in einem gewachsenen SAP-System am Beispiel der beantragbaren Abwesenheitsarten für Auszubildende (eigene Darstellung).}
   \label{fig:problem}
 \end{figure}
@@ -211,7 +211,7 @@ Customizing-Abgleich \cite{sap_customizing_nodate} & \voll & \kein & \teil & \vo
 \end{tabularx}
 \end{table*}
 
-Die Übersicht zeigt, dass jede Anforderung einzeln erfüllt wird. Gemeinsam erfüllt sie keine Arbeit. Strukturbasierte und SAP-bezogene Arbeiten greifen verlässlich auf die Systemstruktur zu. Sie weisen Abweichungen aus, liefern aber keine fachliche Deutung. Sprachmodellgestützte Arbeiten deuten. Sie beziehen sich jedoch auf Quelltext oder auf Daten ohne Metadaten. Ihre Aussagen prüfen sie über Gutachter oder eine Selbsteinstufung.
+Die Übersicht zeigt, dass jede Anforderung einzeln erfüllt wird. Gemeinsam erfüllt sie keine Arbeit. Strukturbasierte und SAP-bezogene Arbeiten greifen verlässlich auf die Systemstruktur zu. Sie weisen Abweichungen aus, liefern aber keine fachliche Deutung. Sprachmodellgestützte Arbeiten deuten. Sie beziehen sich jedoch auf Quelltext oder auf Daten ohne Metadaten. Ihre Aussagen prüfen sie über Begutachtende oder eine Selbsteinstufung.
 
 Auffällig ist zudem die Validierungsgrundlage. Keine der deutenden Arbeiten misst einzelne Aussagen gegen eine Quelle, die sich unabhängig erneut abfragen lässt. Daraus ergibt sich die Forschungslücke. Offen ist, \emph{wie sich die fachliche Deutung einer Customizing-Einstellung an erneut abfragbare Systemdaten binden lässt}. Ein SAP-System ist dafür ein günstiger Gegenstand. Es hält die Bedeutung seiner Schlüssel in Prüf- und Texttabellen selbst vor. Diese Bedeutung kann gelesen werden. Das Modell muss sie nicht erschließen. Aus der Lücke folgt die Forschungsfrage aus \cref{ssec:ff}. Aus den Befunden zur Validität folgt eine Entscheidung für die Evaluation. Sie stützt sich auf Referenzantworten, die am System geprüft sind. Textähnlichkeitsmaße und Modellurteile werden nicht verwendet.
 
@@ -242,7 +242,7 @@ Der Entwurf folgt vier Entwurfsprinzipien. Sie werden in den Verarbeitungsschrit
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.92\textwidth]{Grafiken/abb3_1_loesung.pdf}
+  \includegraphics[width=0.92\textwidth]{Grafiken/abb3_1_loesung_korr.pdf}
   \caption{Geplante Konzeption des Analyseframeworks mit vier Verarbeitungsschritten, Komponenten (K), Datenbeständen (D) und externen Systemen (E) (eigene Darstellung).}
   \label{fig:loesung}
 \end{figure*}
@@ -259,7 +259,7 @@ Der Suchraum soll schon beim Aufbau des Korpus eingegrenzt werden. Aufgenommen w
 
 Die Prüfung läuft in drei Stufen. Zuerst zerlegt sie die Antwort in Einzelaussagen. Dann prüft sie, ob die genannten Objekte existieren. Zuletzt gleicht sie die behaupteten mit den gelesenen Werten ab. Die Enthaltung ist ein regulärer Endzustand. Eine unerkannt falsche Aussage wiegt schwerer als eine ausbleibende. Zwei Alternativen werden verworfen. Constrained Decoding setzt Zugriff auf die Tokenverteilung des Modells voraus. Rein dokumentbasierte Grounding-Dienste liefern nur ähnliche Inhalte.
 
-\emph{Schritt~4, Abweichung ausweisen.} Als Referenz werden drei Quellen kombiniert. Der Kundennamensraum weist kundeneigene Objekte aus. Der Abgleich mit dem ausgelieferten Referenzinhalt zeigt geänderte oder ergänzte Einträge in Herstellertabellen. Die Systemdokumentation beschreibt das Standardverhalten. Vor diesem Hintergrund wird eine Abweichung gedeutet. Die Auslieferungsklasse wird als Kriterium verworfen. Sie beschreibt nur den Zweck einer Tabelle.
+\emph{Schritt~4, Abweichung ausweisen (EP1, EP2).} Als Referenz werden drei Quellen kombiniert. Der Kundennamensraum weist kundeneigene Objekte aus. Der Abgleich mit dem ausgelieferten Referenzinhalt zeigt geänderte oder ergänzte Einträge in Herstellertabellen. Die Systemdokumentation beschreibt das Standardverhalten. Vor diesem Hintergrund wird eine Abweichung gedeutet. Die Auslieferungsklasse wird als Kriterium verworfen. Sie beschreibt nur den Zweck einer Tabelle.
 
 \subsection{Geplanter prototypischer Aufbau}
 \label{ssec:prototyp}
@@ -268,11 +268,12 @@ Die Prüfung läuft in drei Stufen. Zuerst zerlegt sie die Antwort in Einzelauss
 
 \emph{Implementierung.} Geplant ist eine Umsetzung in Python. Der Orchestrator soll auf einem Agenten-Framework aufsetzen, das den ReAct-Ablauf als Graph abbildet. Naheliegender Kandidat ist LangGraph. Der Werkzeugserver stellt seine Funktionen über das MCP bereit. Die Grenzen zwischen den Komponenten werden als Importregeln festgelegt. Der Orchestrator erreicht das Zielsystem nur über das MCP. Zielsystem, Indizes und Embedding-Modell kennt allein der Werkzeugserver.
 
-\emph{Implementierungsaspekte.} Für den \emph{Modellzugriff} ist eine einzige Kapselstelle vorgesehen. Über sie lassen sich Modell und Anbindung per Konfiguration wechseln. Die \emph{Werkzeuge} decken Suche, Struktur- und Beziehungsabfrage sowie gefilterte Wertabfrage ab. Hinzu kommen Schlüssel- und Merkmalsauflösung, das Lesen von Quelltext und der Quelltextvergleich. Der lesende Zugriff soll technisch durchgesetzt sein. Deshalb formuliert das Modell keine Abfrage als Text. Der Werkzeugserver setzt sie aus strukturierten Bedingungen zusammen. Tabellen- und Feldnamen prüft er auf zulässige Zeichen. Zusätzlich gleicht er jede angefragte Tabelle mit einer serverseitigen Freigabeliste ab. Sie umfasst nur Customizing-Tabellen der Auslieferungsklassen~C und~G sowie die benötigten DDIC-Tabellen. Der Server verlässt sich damit nicht allein auf die Berechtigungen im SAP-System, da Werkzeugaufrufe in MCP-Umgebungen häufig ohne unabhängige Prüfung ausgeführt werden \cite{li_first_2026}. Die \emph{Belegprüfung} wird als Zustandsautomat umgesetzt. Eine Vorstufe weist eine Antwort ohne lesenden Systemzugriff einmal zurück (Nachforderung). Für die Evaluation protokolliert der Orchestrator je Anfrage die Frage und die Antwort. Hinzu kommen die Werkzeugaufrufe mit Belegabfragen sowie Tokens und Laufzeiten.
+\emph{Implementierungsaspekte.} Für den \emph{Modellzugriff} ist eine einzige Kapselstelle vorgesehen. Über sie lassen sich Modell und Anbindung per Konfiguration wechseln. Die \emph{Werkzeuge} decken Suche, Struktur- und Beziehungsabfrage sowie gefilterte Wertabfrage ab. Hinzu kommen Schlüssel- und Merkmalsauflösung, das Lesen von Quelltext und der Quelltextvergleich. Der lesende Zugriff soll technisch durchgesetzt sein. Deshalb formuliert das Modell keine Abfrage als Text. Der Werkzeugserver setzt sie aus strukturierten Bedingungen zusammen. Tabellen- und Feldnamen prüft er auf zulässige Zeichen. Zusätzlich gleicht er jede angefragte Tabelle mit einer serverseitigen Freigabeliste ab. Sie wird ausdrücklich gepflegt und umfasst die Customizing-Tabellen der Auslieferungsklassen~C und~G. Hinzu kommen die zugehörigen Prüf- und Texttabellen, die Metadatentabellen des DDIC und des Einführungsleitfadens sowie die Tabellen der Merkmale. Diese gehören teils anderen Auslieferungsklassen an und werden deshalb einzeln aufgenommen. Der Referenzinhalt des Herstellers wird über dieselben Tabellen aus dem Auslieferungsmandanten gelesen. Der Server verlässt sich damit nicht allein auf die Berechtigungen im SAP-System, da Werkzeugaufrufe in MCP-Umgebungen häufig ohne unabhängige Prüfung ausgeführt werden \cite{li_first_2026}. Die \emph{Belegprüfung} wird als Zustandsautomat umgesetzt. Eine Vorstufe weist eine Antwort ohne lesenden Systemzugriff einmal zurück (Nachforderung). Für die Evaluation protokolliert der Orchestrator je Anfrage die Frage und die Antwort. Hinzu kommen die Werkzeugaufrufe mit Belegabfragen sowie Tokens und Laufzeiten.
 
-\emph{Risiken.} Fünf Risiken sind absehbar. Erstens kann die Erschließung scheitern, wenn Begriffe der Beratenden nicht auf gepflegte Texte treffen. Dem begegnen die drei Einstiege. Zweitens können Modelle im Hub abgekündigt werden. Davor schützt die gekapselte Modellanbindung. Drittens ist offen, ob der ausgelieferte Referenzinhalt im Zielsystem lesbar ist. Andernfalls bleibt TF4 auf den Namensraum beschränkt. Viertens enthält ein HCM-System personenbezogene Daten. Stammdaten sind daher kein Analysegegenstand. Alle Zugriffe laufen über einen technischen Benutzer mit eingeschränkten Leseberechtigungen. Fünftens kann die Belegprüfung im Code aufwendiger sein als geplant. Dann wird zunächst die Vorstufe umgesetzt. Die Lücke wird in der Evaluation ausgewiesen.
+\emph{Risiken.} Fünf Risiken sind absehbar. Erstens kann die Erschließung scheitern, wenn Begriffe der Beratenden nicht auf gepflegte Texte treffen. Dem begegnen die drei Einstiege. Zweitens können Modelle im Hub abgekündigt werden. Davor schützt die gekapselte Modellanbindung. Drittens ist offen, ob der ausgelieferte Referenzinhalt im Zielsystem lesbar ist. Andernfalls bleibt TF4 auf den Namensraum beschränkt. Viertens enthält ein HCM-System personenbezogene Daten. Stammdaten sind daher kein Analysegegenstand. Alle Zugriffe laufen über einen technischen Benutzer mit eingeschränkten Leseberechtigungen. Die Freigabeliste des Werkzeugservers schließt Tabellen mit Stamm- und Bewegungsdaten zusätzlich aus. Fünftens kann die Belegprüfung im Code aufwendiger sein als geplant. Dann wird zunächst die Vorstufe umgesetzt. Die Lücke wird in der Evaluation ausgewiesen.
 
 % =====================================================================
+\raggedbottom
 \section{Geplante Validierung}
 \label{sec:validierung}
 
@@ -300,28 +301,30 @@ Je Antwort werden Korrektheit und Vollständigkeit erhoben. Die Skala reicht von
 \label{tab:validierung}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{1.1cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{5.6cm}>{\raggedright\arraybackslash}p{2.6cm}@{}}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.55cm}>{\raggedright\arraybackslash}p{0.75cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{1.15cm}>{\raggedright\arraybackslash}p{2.0cm}@{}}
 \toprule
-\textbf{Teilfrage} & \textbf{Hypo\-these} & \textbf{Kennzahl (technische Läufe)} & \textbf{beantwortet / teilweise / nicht beantwortet} & \textbf{Vergleich} \\
+\textbf{Teilfrage} & \textbf{Hypo\-these} & \textbf{Kennzahl (technische Läufe)} & \textbf{beantwortet} & \textbf{teilweise beantwortet} & \textbf{nicht beantwortet} & \textbf{Vergleich} \\
 \midrule
-TF1 Erschließen & H1 & Anteil der Läufe, in denen alle Soll-Tabellen gelesen wurden; Recall@k je Einstieg (ohne Sprachmodell) & $\geq$\,90\,\% der Läufe / $\geq$\,50\,\% / $<$\,50\,\% & Einstiege einzeln vs.\ kombiniert; D vs.\ C \\
+TF1 Erschließen & H1 & Anteil der Läufe, in denen alle Soll-Tabellen gelesen wurden; Recall@k je Einstieg (ohne Sprachmodell) & $\geq$\,90\,\% der Läufe & $\geq$\,50\,\% & $<$\,50\,\% & Einstiege einzeln vs.\ kombiniert;\newline D vs.\ C \\
 \addlinespace
-TF2 Interpretieren & H2 & Anteil erfüllter Kriterien der Referenzantwort & $\geq$\,80\,\% und keine ungekennzeichnete falsche Aussage / $\geq$\,50\,\% / $<$\,50\,\% & B vs.\ A \\
+TF2 Interpretieren & H2 & Anteil erfüllter Kriterien der Referenzantwort & $\geq$\,80\,\% und keine ungekennzeichnete falsche Aussage & $\geq$\,50\,\% & $<$\,50\,\% & B vs.\ A \\
 \addlinespace
-TF3 Belegen & H3 & Anteil unbelegter Aussagen; Wertwidersprüche; berechtigte Enthaltungen & $<$\,5\,\% unbelegt und kein Wertwiderspruch / $<$\,20\,\% / $\geq$\,20\,\% & C vs.\ B \\
+TF3 Belegen & H3 & Anteil unbelegter Aussagen; Wertwidersprüche; berechtigte Enthaltungen (nur beschreibend) & $<$\,5\,\% unbelegt und kein Wertwiderspruch & $<$\,20\,\% unbelegt und höchstens ein Wertwiderspruch & sonst & C vs.\ B \\
 \addlinespace
-TF4 Abweichung & H4 & Anteil korrekt ausgewiesener Abweichungen der Referenzantwort & $\geq$\,80\,\% und keine falsche Abweichung / $\geq$\,50\,\% / $<$\,50\,\% & Namensraum vs.\ mit Referenzinhalt \\
+TF4 Abweichung & H4 & Anteil korrekt ausgewiesener Abweichungen der Referenzantwort & $\geq$\,80\,\% und keine falsche Abweichung & $\geq$\,50\,\% & $<$\,50\,\% & Namensraum vs.\ mit Referenzinhalt \\
 \bottomrule
 \end{tabularx}
 \end{table*}
 
 \subsection{Datenaufbereitung und Analyse}
 
-Die Protokolle der Läufe werden je Frage und Bedingung zusammengeführt. Manche Kriterien lassen sich an Werten, gelesenen Tabellen oder Werkzeugaufrufen festmachen. Diese prüft ein Testskript automatisch. Die übrigen bewertet der Verfasser anhand von Antwort und Protokoll. Dafür wird vor der ersten Messung ein Kodierleitfaden festgelegt. Er regelt die Bewertung der Kriterien, die Zerlegung in Einzelaussagen und die Zuordnung zu Fehlerklassen. Eine zweite Person bewertet unabhängig eine Zufallsstichprobe von etwa 20\,\% der Antworten. Die Übereinstimmung wird als Cohens Kappa berichtet. Für TF3 wird jede Antwort in Einzelaussagen zerlegt. Eine Aussage gilt als belegt, wenn das Protokoll eine passende Belegabfrage enthält. Ihr Ergebnis muss die Aussage stützen. Jeder genannte Schlüssel wird mit den gelesenen Zeilen abgeglichen.
+Die Protokolle der Läufe werden je Frage und Bedingung zusammengeführt. Manche Kriterien lassen sich an Werten, gelesenen Tabellen oder Werkzeugaufrufen festmachen. Diese prüft ein Testskript automatisch. Die übrigen bewertet der Verfasser anhand von Antwort und Protokoll. Dafür wird vor der ersten Messung ein Kodierleitfaden festgelegt. Er regelt die Bewertung der Kriterien, die Zerlegung in Einzelaussagen und die Zuordnung zu Fehlerklassen. Eine zweite Person bewertet unabhängig eine Zufallsstichprobe von etwa 20\,\% der Antworten. Sie arbeitet dabei auf denselben, vom Leitfaden vorgegebenen Einzelaussagen wie der Verfasser. Cohens Kappa wird je Bewertungsart berichtet, also für erfüllte Kriterien, den Belegstatus der Einzelaussagen und die Fehlerklassen. Für TF3 wird jede Antwort in Einzelaussagen zerlegt. Eine Aussage gilt als belegt, wenn das Protokoll eine passende Belegabfrage enthält. Ihr Ergebnis muss die Aussage stützen. Jeder genannte Schlüssel wird mit den gelesenen Zeilen abgeglichen.
 
 Eine Bewertung durch ein Sprachmodell entfällt. Sie wäre eine zirkuläre Prüfung. Textähnlichkeitsmaße entfallen aus den in \cref{sec:sdf} genannten Gründen \cite{diggs_leveraging_2024}. Jeder Fehler wird einer vorab festgelegten Fehlerklasse zugeordnet. Vorgesehen sind falsch-positive und falsch-negative Erschließung sowie erfundene Bezeichner. Weitere Klassen sind Wertwidersprüche, unbelegte Interpretationen und fehlende Enthaltungen. Hinzu kommen Kontext- und Größenfehler sowie fehlerhafte Schlüsselauflösung.
 
-Die Schwellen in \cref{tab:validierung} sind wie folgt begründet. Die Grenze von 90\,\% für TF1 orientiert sich an der Trefferquote, die agentengesteuertes Schema Linking auf großen Schemata erreicht \cite{wang_autolink_2026}. Für TF2 und TF4 gelten 80\,\%, weil eine Antwort dann nach kurzer Prüfung durch Fachleute nutzbar ist. Die Schwelle für TF3 ist bewusst streng. Im ERP-Betrieb können Entscheidungen auf einzelnen Aussagen beruhen, sodass eine unbelegte Aussage schwerer wiegt als eine fehlende. Die untere Grenze von 50\,\% markiert jeweils, dass mindestens die Hälfte gelingt.
+Die Schwellen in \cref{tab:validierung} sind wie folgt begründet. Die Grenze von 90\,\% für TF1 orientiert sich an der Trefferquote, die agentengesteuertes Schema Linking auf großen Schemata erreicht \cite{wang_autolink_2026}. Für TF2 und TF4 gelten 80\,\%, weil eine Antwort dann nach kurzer Prüfung durch Fachleute nutzbar ist. Die Schwelle für TF3 ist bewusst streng. Im ERP-Betrieb können Entscheidungen auf einzelnen Aussagen beruhen, sodass eine unbelegte Aussage schwerer wiegt als eine fehlende. Die untere Grenze von 50\,\% markiert jeweils, dass mindestens die Hälfte gelingt. Berechtigte Enthaltungen werden für TF3 nur beschreibend berichtet, da sie vor allem bei Grenzfragen erwünscht sind.
+
+Auch die Differenzen in den Hypothesen sind vorab festgelegt. H2 und H4 verlangen Unterschiede von 30 bzw. 20 Prozentpunkten. Sie liegen damit deutlich über der Schwankung, die zwischen drei Wiederholungen derselben Bedingung zu erwarten ist. Zugleich wären Unterschiede dieser Größe für Beratende im Alltag spürbar. H3 erlaubt einen Rückgang der erfüllten Kriterien um höchstens 5 Prozentpunkte. Diese Toleranz entspricht der erwarteten Schwankung zwischen Wiederholungen. Übersteigt die beobachtete Spannweite diesen Wert, gilt H3 als nicht entscheidbar und wird nicht nachträglich angepasst.
 
 \subsection{Verfahrensauswahl und Durchführung}
 
@@ -377,6 +380,7 @@ Die dritte Frage betrifft die Übertragbarkeit. Alle Befunde stammen aus einem e
 
 Selbst ein Teilerfolg wäre ein Gewinn für die Praxis. Gelingt die belegte Deutung zumindest für reines Customizing, entsteht ein Baustein für die Ist-Dokumentation gewachsener Systeme. Jede ihrer Aussagen ließe sich dann jederzeit am System nachprüfen.
 
+\IEEEtriggeratref{22}
 \bibliographystyle{IEEEtran}
 \bibliography{refs}
 
